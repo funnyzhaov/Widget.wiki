@@ -1,6 +1,15 @@
 
 #### API
 
+> 1.6.5新增API
+
+```java
+/**
+ * 开启性能监控
+ */
+public FloatingBoxManager openPerformance(Application application);
+```
+
 > 1.6.1新增API
 
 ```java
