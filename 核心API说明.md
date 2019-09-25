@@ -1,9 +1,31 @@
 
 #### API
 
+> 2.0.0说明：移除3个API，修改1个API方法，其他均保持不变
+
+移除API
+```java
+//开启性能监控配置
+public FloatingBoxManager openPerformance(Application application);
+
+//创建盒子
+public void createFloatingView(Activity baseActivity)
+
+//显示盒子
+public void showFloatingView(Activity activity)
+
+```
+修改API
+```java
+//旧API
+public void startInitScene(Context context)
+//新API
+public void install(Context context,Application application);
+```
 > 1.6.5新增API
 
 ```java
+@Deprecated
 /**
  * 开启性能监控
  */
@@ -142,12 +164,14 @@ public FloatingBoxManager addScenesUrl(String key, String... url)
 开启配置
 
 ```java
+@Deprecated
 public void startInitScene(Context context)
 ```
 
 创建盒子
 
 ```java
+@Deprecated
 /**
  * @param baseActivity Activity
  */
@@ -157,6 +181,7 @@ public void createFloatingView(Activity baseActivity)
 显示盒子
 
 ```java
+@Deprecated
 public void showFloatingView(Activity activity)
 ```
 
