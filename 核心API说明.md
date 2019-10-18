@@ -1,5 +1,81 @@
 
 #### API
+> 2.1.0 修改addScenesUrl()重载的其他方法，只保留2个重载简单方法；特殊场景支持方法名更新；其余保持不变
+
+> 最新全部API,方法前无返回值均为链式调用方法：A.a().b()...
+
+```java
+
+    //执行初始化
+    void install(Context context,Application application);
+
+    /**
+     * @param managerClassName 管理url的类全名
+     * @param count            场景个数
+     * @param filedName        每一个场景下 不同作用的变量名
+     */
+    setSceneCount(@NonNull String managerClassName, int count, String... filedName)
+
+    /**
+     * 添加渠道信息
+     * @param name
+     * @return
+     */
+    addChannelName(String name)
+
+    /**
+     * @param eventName 事件名称
+     * @param info 事件信息
+     */
+    void addAysInfo(String eventName,String info)
+
+    /**
+     * 添加场景
+     * @param key 场景名称
+     * @param url 场景多url
+     * @return
+     */ 
+     addScenesUrl(String key,String... url)
+
+    /**
+     * 添加场景
+     * @param key 场景名称
+     * @param isDefaultScene 是否为默认场景
+     * @param url 场景多url
+     * @return
+     */ 
+
+     addScenesUrl(String key,boolean isDefaultScene,String... url)
+
+    /**
+     * 添加网络环境特殊场景（支持追加请求头）单个Header
+     * @param key 场景名称
+     * @param isDefaultScene 是否为默认场景
+     * @param cachedHeaderFiledName 缓存Header变量名
+     * @param supportEffectName 支持作用名称
+     * @param headerKey 单个请求头参数
+     * @param headerValue 单个请求头值
+     * @param url 场景多url
+     * @return
+     */	
+
+     addScenesUrlSupportKv(String key,boolean isDefaultScene,String cachedHeaderFiledName,
+                                           String supportEffectName,String headerKey,String headerValue,String... url)
+
+    /**
+     * 添加网络环境特殊场景（支持追加请求头）多个Header
+     * @param key 场景名称
+     * @param isDefaultScene 是否为默认场景
+     * @param cachedHeaderFiledName 缓存Header变量名
+     * @param supportEffectName 支持作用名称
+     * @param headers 请求头
+     * @param url 场景多url
+     * @return
+     */	
+
+     addScenesUrlSupportHeaders(String key,boolean isDefaultScene,String cachedHeaderFiledName,String supportEffectName,
+                                           List<HeaderModel> headers,String... url)
+```
 
 > 2.0.0说明：移除3个API，修改1个API方法，其他均保持不变
 
