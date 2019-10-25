@@ -1,13 +1,66 @@
 
 #### API
-> 2.1.1 fix 缓存jar包问题，API与2.1.0相同
+> 2.1.3-2.1.5 
 
-> 2.1.0 修改addScenesUrl()重载的其他方法，只保留2个重载简单方法；特殊场景支持方法名更新；其余保持不变
+说明：1.当前只支持添加一个特殊场景，需要添加监听接口来自行处理后续逻辑 2.当网络切换不生效时，支持开发者自行处理
 
-> 最新全部API,方法前无返回值均为链式调用方法：A.a().b()...
+日志：添加网络新场景动态化，可修改所有域名；本地化存储场景信息；删除无用代码
+新增 1个API，修改1个API,移除1个API
+
+**新增** 
+```java
+    /**
+     * 添加场景下URl的作用名称
+     * @param name 与添加的url一一对应
+     * @return
+     */
+     addScenesUrlEffectName(String... name);
+```
+**移除**
+```java
+ addScenesUrlSupportHeaders(String key,boolean isDefaultScene,String cachedHeaderFiledName,String supportEffectName,
+                                           List<HeaderModel> headers,String... url)
+```
+**修改**
+```java
+    /**
+     * 添加特殊作用支持的场景
+     * @param key 场景名
+     * @param supportEffectName 特殊作用名
+     * @param url url...
+     * @return
+     */
+addScenesUrlSupportKv(String key,String supportEffectName,String... url)
+
+//需要调用此方法注册监听
+.setChangeUrlInitListener(new FloatingBoxManager.ChangeUrlInitListener() {
+                    @Override
+                    public void onRestartInit(SceneModel sceneModel) {
+                     //切换网络场景回调，返回场景信息，若hock不生效，可单独处理网络切换
+                    }
+
+                    @Override
+                    public void onSpecialSceneOpen(boolean open) {
+                     //特殊场景回调 打开或关闭
+                       
+                    }
+                })
+
+```
+
+
+> 2.1.1
+
+ fix 缓存jar包问题，API与2.1.0相同
+
+> 2.1.0 
+
+修改addScenesUrl()重载的其他方法，只保留2个重载简单方法；特殊场景支持方法名更新；其余保持不变
+
+最新全部API,方法前无返回值均为链式调用方法：A.a().b()...
 
 ```java
-
+    
     //执行初始化
     void install(Context context,Application application);
 
